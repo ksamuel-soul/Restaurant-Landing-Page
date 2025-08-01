@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ta Ratata - Fine Dining</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <div class="logo">Ta Ratata</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reservation">Reservation</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+      <div class="burger">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Savor the Art of Fine Dining..!!!</h1>
+        <p>Welcome to an extraordinary culinary experience in the heart of India.</p>
+        <a href="#menu" class="btn">View Our Offers..!!!</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Us</h2>
+      <p>Experience world-class Indian flavors and global cuisine with traditional hospitality in every bite.</p>
+    </section>
+
+    <section id="menu" class="section">
+      <h2>Our Menu</h2>
+      <div class="filter-buttons">
+        <button onclick="filterMenu('all')">All</button>
+        <button onclick="filterMenu('veg')">Vegetarian</button>
+        <button onclick="filterMenu('non-veg')">Non-Vegetarian</button>
+        <button onclick="filterMenu('special')">Special</button>
+      </div>
+      <div class="menu-items">
+        <div class="item veg">Paneer Butter Masala</div>
+        <div class="item non-veg">Hyderabadi Chicken Biryani</div>
+        <div class="item special">Delhi Chaat Platter</div>
+        <div class="item veg">Mumbai Pav Bhaji</div>
+        <div class="item non-veg">Kolkata Fish Curry</div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80"
+          alt="Elegant Indian Dining" />
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+          alt="Delicious Biryani Platter" />
+        <img
+          src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
+          alt="Modern Indian Restaurant Interior" />
+        <img
+          src="https://images.pexels.com/photos/1640773/pexels-photo-1640773.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
+          alt="Colorful Food Spread" />
+        <img
+          src="https://images.pexels.com/photos/2619967/pexels-photo-2619967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
+          alt="Restaurant Ambience" />
+      </div>
+      </div>
+    </section>
+
+
+    <section id="reservation" class="section">
+      <h2>Book a Table</h2>
+      <form id="reservation-form">
+        <input type="text" placeholder="Your Name" id='name' />
+        <input type="email" placeholder="Email" id="email" />
+        <input type="datetime-local" id="date" />
+        <button type="submit" id="submit">Reserve Now</button>
+      </form>
+      <p id="confirmation"></p>
+    </section>
+
+    <section id="location" class="section">
+      <h2>Location</h2>
+      <p>Plot No. 123, Foodie Street, Jubilee Hills, Hyderabad - 500033</p>
+    </section>
+
+    <section id="blog" class="section">
+      <h2>Our Blog</h2>
+      <p>Discover hidden gems of Indian cuisine, festival specials, and chef stories every week!</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Ta Ratata</h3>
+          <p>A fusion of traditional Indian hospitality and modern fine dining.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Jubilee Hills, Hyderabad</p>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> contact@taratata.in</p>
+        </div>
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ta Ratata, Hyderabad. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.burger').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+    function filterMenu(category) {
+      const items = document.querySelectorAll('.menu-items .item');
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+    
+    const form = document.getElementById('reservation-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const data = {
+        Name: document.getElementById('name').value,
+        Email: document.getElementById('email').value,
+        Date: document.getElementById('date').value
+      }
+
+      if(data.Name == "" || data.Email == "" || data.Date == ""){
+        Toastify({
+          text: "The Fields cannot be empty..!!!",
+          duration: 3000,
+          backgroundColor: "hotpink",
+          gravity: "top",
+          position: "right",
+          close: false
+        }).showToast();
+      }
+      else{
+          document.getElementById('reservation-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          Swal.fire({
+            title: "Thanx🙏\nYour Table is Booked..!!!",
+            text: "धन्यवाद! आपकी टेबल बुक हो गई है।",
+            icon: "success"
+          }).then(res => {
+            if (res.isConfirmed) {
+              window.location.href = "";
+            }
+          });
+        });
+      }
+
+      localStorage.setItem('Name', data.Name);
+      localStorage.setItem('Email', data.Email);
+      localStorage.setItem('Date', data.Date);
+    })
+    // document.getElementById('reservation-form').addEventListener('submit', function (e) {
+    //   e.preventDefault();
+
+    //   Swal.fire({
+    //     title: "Thanx🙏\nYour Table is Booked..!!!",
+    //     text: "धन्यवाद! आपकी टेबल बुक हो गई है।",
+    //     icon: "success"
+    //   }).then(res => {
+    //     if (res.isConfirmed) {
+    //       window.location.href = "";
+    //     }
+    //   });
+    // });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+</body>
+
+</html>
